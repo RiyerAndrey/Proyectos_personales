@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CierreClaro — Control de tu negocio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top"><div><span class="brand">CierreClaro</span><p>Control sencillo para tu tienda</p></div><span id="today"></span></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">RESUMEN DEL DÍA</p><h1>Así va tu negocio</h1><p>Registra tus movimientos y entiende mejor cómo va tu tienda.</p></div><button class="primary" onclick="document.querySelector('#saleForm').scrollIntoView({behavior:'smooth'})">＋ Registrar venta</button></section>
+    <section class="metrics">
+      <article><span>Ventas del día</span><strong id="sales">$0</strong></article>
+      <article><span>Dinero recibido</span><strong id="received">$0</strong></article>
+      <article><span>Gastos del día</span><strong id="expenses">$0</strong></article>
+      <article class="dark"><span>Resultado estimado</span><strong id="result">$0</strong></article>
+    </section>
+    <section class="columns">
+      <article class="panel"><h2>Agregar producto</h2><form id="productForm" class="form">
+        <label>Nombre<input name="name" required minlength="2" placeholder="Arroz 1 kg"></label>
+        <label>Categoría<input name="category" value="General"></label>
+        <label>Costo (COP)<input name="cost_cop" type="number" min="0" required></label>
+        <label>Precio de venta (COP)<input name="price_cop" type="number" min="1" required></label>
+        <label>Existencias<input name="stock" type="number" min="0" value="0" required></label>
+        <label>Alerta de stock<input name="min_stock" type="number" min="0" value="3" required></label>
+        <button class="primary">Guardar producto</button>
+      </form></article>
+      <article class="panel"><h2>Inventario</h2><div id="products" class="table-wrap">Cargando productos…</div></article>
+    </section>
+    <section class="columns">
+      <article class="panel"><h2>Registrar venta</h2><form id="saleForm" class="form">
+        <label>Producto<select id="productSelect" required><option value="">Selecciona producto</option></select></label>
+        <label>Cantidad<input id="quantity" type="number" min="1" value="1" required></label>
+        <button type="button" id="addItem" class="secondary">Añadir al detalle</button>
+        <div id="cart" class="cart">No has agregado productos.</div>
+        <label>Forma de pago<select id="method"><option value="cash">Efectivo</option><option value="digital">Pago digital</option><option value="credit">Fiado</option></select></label>
+        <strong>Total: <span id="total">$0</span></strong>
+        <button class="primary">Guardar venta</button>
+      </form></article>
+      <article class="panel"><h2>Registrar gasto</h2><form id="expenseForm" class="form">
+        <label>Descripción<input name="description" required placeholder="Transporte de mercancía"></label>
+        <label>Categoría<input name="category" value="General"></label>
+        <label>Valor (COP)<input name="amount_cop" type="number" min="1" required></label>
+        <button class="primary">Guardar gasto</button>
+      </form><hr><h2>Cuentas pendientes</h2><div id="receivables">Sin cuentas pendientes.</div></article>
+    </section>
+    <p class="disclaimer">CierreClaro es un prototipo. El resultado es una estimación operativa, no un estado contable ni una cifra de caja disponible.</p>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
