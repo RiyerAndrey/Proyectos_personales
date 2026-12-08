@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PulsoMarket: explora mercados, analiza acciones y experimenta con modelos de series temporales.">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>PulsoMarket — Los mercados, en perspectiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#inicio" aria-label="PulsoMarket inicio"><span class="brand-mark">P</span><span>Pulso<span class="brand-light">Market</span></span></a>
+  <nav class="nav-links" aria-label="Navegación principal"><a class="active" href="#mercado">Mercado</a><a href="#explorar">Explorar</a><a href="#noticias">Noticias</a><a href="#laboratorio">Laboratorio IA</a></nav>
+  <div class="top-actions"><span class="market-status"><i></i> Información de mercado</span><button class="avatar" aria-label="Perfil">PM</button></div>
+</header>
+<main id="inicio" class="shell">
+  <section class="welcome-row"><div><div class="eyebrow">MERCADOS GLOBALES</div><h1>El mercado, en perspectiva.</h1><p class="subhead">Datos, contexto y análisis para entender lo que mueve a las empresas.</p></div><div class="welcome-meta"><span class="today" id="todayLabel">—</span><span class="data-chip" id="dataMode"><i></i> Cargando datos…</span></div></section>
+  <section id="mercado" class="market-strip" aria-label="Activos destacados"><article class="market-card skeleton"><span>SPY · S&amp;P 500 ETF</span><strong>—</strong><small>—</small></article><article class="market-card skeleton"><span>QQQ · Nasdaq 100 ETF</span><strong>—</strong><small>—</small></article><article class="market-card skeleton"><span>AAPL · Apple</span><strong>—</strong><small>—</small></article><article class="market-card skeleton"><span>NVDA · NVIDIA</span><strong>—</strong><small>—</small></article></section>
+  <section class="section-heading" id="explorar"><div><span class="eyebrow">EXPLORADOR</span><h2>Explora una empresa</h2></div><span class="section-note">Acciones y ETF seleccionados</span></section>
+  <section class="search-panel"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><input id="symbolSearch" type="search" placeholder="Busca una empresa o símbolo · ej. AAPL" autocomplete="off"><button id="searchButton">Buscar</button></div><div id="searchResults" class="search-results" hidden></div><div class="popular"><span>Populares:</span><button data-symbol="AAPL">AAPL</button><button data-symbol="MSFT">MSFT</button><button data-symbol="NVDA">NVDA</button><button data-symbol="AMZN">AMZN</button><button data-symbol="TSLA">TSLA</button></div></section>
+  <section class="analysis-grid">
+    <article class="panel price-panel"><div class="panel-top"><div><div class="eyebrow">ANÁLISIS DE ACTIVO</div><h2 id="companyName">Apple Inc. <span class="ticker-pill">AAPL</span></h2><div class="quote-line"><strong id="lastPrice">—</strong><span id="priceChange" class="change">—</span></div></div><div class="range-tabs" role="group" aria-label="Rango histórico"><button class="selected" data-range="1M">1M</button><button data-range="3M">3M</button><button data-range="6M">6M</button><button data-range="1A">1A</button></div></div><div class="chart-wrap"><canvas id="priceChart" role="img" aria-label="Gráfica histórica de precios de la acción"></canvas><div id="chartEmpty" class="chart-empty" hidden>No hay datos para mostrar.</div></div><div class="chart-legend"><span><i class="legend-price"></i> Precio de cierre</span><span><i class="legend-sma"></i> Media móvil 20 días</span><span id="chartAsOf">—</span></div></article>
+    <aside class="panel snapshot-panel"><div class="panel-top"><div><div class="eyebrow">RESUMEN</div><h2>Vista general</h2></div><span class="spark-icon">↗</span></div><div class="snapshot-grid"><div><span>Máximo del día</span><strong id="dayHigh">—</strong></div><div><span>Mínimo del día</span><strong id="dayLow">—</strong></div><div><span>Apertura</span><strong id="dayOpen">—</strong></div><div><span>Cierre anterior</span><strong id="previousClose">—</strong></div></div><div class="divider"></div><div class="eyebrow">INDICADORES TÉCNICOS</div><div class="indicator-row"><span>RSI (14)</span><strong id="rsiValue">—</strong><em id="rsiLabel">Sin datos</em></div><div class="indicator-row"><span>Media móvil · 20 días</span><strong id="sma20Value">—</strong><em>USD</em></div><div class="indicator-row"><span>Media móvil · 50 días</span><strong id="sma50Value">—</strong><em>USD</em></div><div class="indicator-row"><span>MACD</span><strong id="macdValue">—</strong><em id="macdLabel">—</em></div><p class="panel-footnote">Indicadores descriptivos basados en precios históricos; no constituyen señales de operación.</p></aside>
+  </section>
+  <section class="lower-grid">
+    <article id="noticias" class="panel news-panel"><div class="section-title"><div><div class="eyebrow">CONTEXTO</div><h2>Noticias de la empresa</h2></div><span class="live-label">FUENTES EXTERNAS</span></div><div id="newsList" class="news-list"><div class="loading-row">Consultando disponibilidad de noticias…</div></div></article>
+    <article id="laboratorio" class="panel prediction-panel"><div class="section-title"><div><div class="eyebrow">INVESTIGACIÓN CUANTITATIVA</div><h2>Prediction Lab</h2></div><span class="ai-badge">✳ Modelo experimental</span></div><p class="panel-description">Explora escenarios calculados con un modelo de Machine Learning entrenado sobre retornos históricos.</p><div class="prediction-controls"><label for="horizonSelect">Horizonte</label><select id="horizonSelect"><option value="5">5 sesiones</option><option value="10">10 sesiones</option><option value="20">20 sesiones</option></select><button id="runPrediction">Ejecutar modelo</button></div><div id="predictionResult" class="prediction-result"><div class="empty-state"><span>✳</span><strong>Tu experimento empieza aquí</strong><p>Selecciona una acción y ejecuta el modelo para explorar un escenario.</p></div></div><p class="panel-footnote">Las estimaciones son experimentales, inciertas y pueden fallar. No son recomendaciones ni señales de compra o venta.</p></article>
+  </section>
+  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">P</span><span>Pulso<span class="brand-light">Market</span></span></a><span>Información para comprender. Datos para explorar.</span><span>Versión 0.1 · Proyecto educativo</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div><script src="/static/app.js" defer></script>
+</body></html>
