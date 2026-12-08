@@ -2,6 +2,16 @@
 
 Este repositorio reúne proyectos de desarrollo y aprendizaje.
 
+## PulsoMarket
+
+**Plataforma de análisis financiero, visualización de datos y experimentación con Machine Learning.**
+
+- [Ver el proyecto y la guía de instalación](PulsoMarket/README.md)
+- [Abrir la aplicación](PulsoMarket/app/static/index.html)
+- Stack: Python, FastAPI, NumPy, scikit-learn, HTML, CSS y JavaScript.
+
+> PulsoMarket es un MVP educativo. Sin claves de proveedores utiliza datos sintéticos identificados como demostración. No ofrece recomendaciones ni señales de compra o venta.
+
 ## CierreClaro
 
 **Control sencillo de ventas, gastos e inventario para tiendas pequeñas.**
