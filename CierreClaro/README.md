@@ -17,6 +17,9 @@ CierreClaro es un MVP para una tienda de barrio en Colombia. Permite registrar p
 - Interfaz en español adaptable a móvil y escritorio.
 - API REST documentada automáticamente por FastAPI.
 
+<img width="1349" height="583" alt="image" src="https://github.com/user-attachments/assets/f1c7d9a2-fc44-42e5-aafd-02a3793998ab" />
+
+
 ## Tecnologías
 
 Python 3.11+, FastAPI, SQLAlchemy 2.x, SQLite, Pydantic, HTML, CSS, JavaScript y Pytest.
